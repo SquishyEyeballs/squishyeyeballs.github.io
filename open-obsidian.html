@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Open in Obsidian</title>
+<style>body{font:16px -apple-system,system-ui,sans-serif;background:#f2f4f7;color:#16202b;margin:0;padding:48px 16px;text-align:center}
+@media (prefers-color-scheme:dark){body{background:#0e131a;color:#e3e9f1}}
+button{font:inherit;border:0;cursor:pointer;display:inline-block;margin-top:16px;padding:12px 22px;border-radius:8px;background:#2f6fde;color:#fff;text-decoration:none;font-weight:600}</style></head>
+<body><p id="m">Opening Obsidian…</p><button id="go" type="button">Open in Obsidian</button>
+<script>
+// Only forwards obsidian://open links (vault + file), nothing else.
+var u = new URLSearchParams(location.search).get("u") || "";
+var ok = /^obsidian:\/\/open\?vault=[^&]+&file=[^&]+$/.test(u);
+if (ok) { document.getElementById("go").onclick = function () { location.href = u; }; location.href = u; }
+else { document.getElementById("m").textContent = "No valid Obsidian link given."; document.getElementById("go").style.display = "none"; }
+</script></body></html>
